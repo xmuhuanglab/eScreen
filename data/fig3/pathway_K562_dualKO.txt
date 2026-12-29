@@ -1,0 +1,6 @@
+Gene_set	Term	Overlap	P-value	Adjusted P-value	Old P-value	Old Adjusted P-value	Odds Ratio	Combined Score	Genes
+GO_Biological_Process_2025	Regulation of Vasculogenesis (GO:2001212)	3/13	0.007243601	0.7028031	0	0	9.157571	45.12518	RRAS;RIN2;RTN4
+GO_Biological_Process_2025	Regulation of Heme Biosynthetic Process (GO:0070453)	2/6	0.0139517	0.7028031	0	0	15.24331	65.12175	TMEM14A;TMEM14C
+GO_Biological_Process_2025	Cellular Response to Vascular Endothelial Growth Factor Stimulus (GO:0035924)	4/36	0.02681097	0.7028031	0	0	3.817338	13.81473	NRP1;MYO1E;NR4A1;EGR3
+GO_Biological_Process_2025	Regulation of Macrophage Migration (GO:1905521)	2/10	0.03847138	0.7028031	0	0	7.620079	24.825	MTUS1;RTN4
+GO_Biological_Process_2025	Positive Regulation of Myeloid Leukocyte Differentiation (GO:0002763)	4/43	0.04728348	0.7028031	0	0	3.131041	9.554666	IL23A;NEDD9;ZFP36L1;RUNX1

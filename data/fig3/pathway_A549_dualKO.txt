@@ -1,0 +1,6 @@
+Gene_set	Term	Overlap	P-value	Adjusted P-value	Old P-value	Old Adjusted P-value	Odds Ratio	Combined Score	Genes
+GO_Biological_Process_2025	Negative Regulation of Epidermal Growth Factor Receptor Signaling Pathway (GO:0042059)	3/25	0.001358082	0.2766531	0	0	15.51803	102.4451	ERRFI1;EGFR;SNX6
+GO_Biological_Process_2025	Negative Regulation of Epidermal Growth Factor-Activated Receptor Activity (GO:0007175)	2/9	0.002691489	0.3430864	0	0	32.35265	191.452	ERRFI1;SNX6
+GO_Biological_Process_2025	Regulation of Epidermal Growth Factor-Activated Receptor Activity (GO:0007176)	2/11	0.004064417	0.3430864	0	0	25.16063	138.5215	ERRFI1;SNX6
+GO_Biological_Process_2025	Regulation of Epidermal Cell Differentiation (GO:0045604)	2/18	0.01085655	0.3430864	0	0	14.14786	63.99057	ERRFI1;ZFP36L1
+GO_Biological_Process_2025	Respiratory System Development (GO:0060541)	2/32	0.03246956	0.3941422	0	0	7.54019	25.84364	BASP1;WT1
