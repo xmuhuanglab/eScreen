@@ -672,7 +672,7 @@ class CenteredMaxPool1D(nn.Module):
         untouched to avoid changing observable behaviour.
         """
         super().__init__()
-        assert kernel_size % 2 == 1, "kernel_size 必须是奇数"
+        assert kernel_size % 2 == 1, "kernel_size must be odd"
         self.kernel_size = kernel_size
         self.stride = stride
         self.padding = kernel_size // 2
