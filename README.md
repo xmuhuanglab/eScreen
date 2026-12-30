@@ -96,6 +96,14 @@ On our device (CPU: Intel Xeon Silver 4310, 24C/48T; GPU: A30 24GB), environment
 |[Figure4.ipynb](https://github.com/xmuhuanglab/eScreen/blob/main/Analysis/Figure4.ipynb)|Notebook to reproduce key results of figure 4 in our paper|
 |[Figure5.ipynb](https://github.com/xmuhuanglab/eScreen/blob/main/Analysis/Figure5.ipynb)|Notebook to reproduce key results of figure 5 in our paper|
 
+### Redraw figures from submission workbooks
+
+Open the notebooks in `Analysis/` and run their cells in order, starting with a fresh kernel in that directory. `Figure3`–`Figure5` and `Ext2`–`Ext14` use the corresponding Excel files in `data/source_data/`. Keep the sheet names, headers and block positions intact. The archived data exports are not required for this workflow. Plot settings such as offsets, colours and label positions live in the plotting code.
+
+To test from the repository root without replacing saved plots, run `python Analysis/check_source_redraw.py` or select notebooks, e.g. `python Analysis/check_source_redraw.py Ext9 Figure3`. The check runs each notebook in a fresh Python process with a temporary copy of its workbook, reports exports and compares PNGs with existing reference files. An execution pass is not a claim of visual equivalence or full paper coverage.
+
+In particular, `Ext9` plots only the submitted Day 28 correlations and selected ranks (nine per cell line), not a full time course or complete ranked screens. `Ext15` is an index only.
+
 ## Data
 All demo used data can be gain in this repository.
 

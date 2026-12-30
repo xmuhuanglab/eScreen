@@ -5,3 +5,4 @@
 data/main_figure_source/builders/build_fig3_source_data.py
 data/main_figure_source/builders/build_fig4_source_data.py
 data/main_figure_source/builders/build_fig5_source_data.py
+/Analysis/__pycache__

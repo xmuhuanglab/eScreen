@@ -15,6 +15,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 BOOKS = HERE.parent / 'data' / 'source_data'
 NAMES = [f'Ext{i}' for i in range(2, 15)] + ['Figure3', 'Figure4', 'Figure5']
+PANELS = {2: 'abcd', 3: 'abce', 4: 'ab', 5: [''], 6: 'abc', 7: 'ab', 8: 'abcde',
+          9: 'ab', 10: 'ab', 11: 'abce', 12: 'ab', 13: 'ab', 14: 'abcdehij'}
 
 
 def execute(name, book):
@@ -63,7 +65,7 @@ def check(name):
                                 cwd=analysis, capture_output=True, text=True, encoding='utf8', errors='replace',
                                 env=dict(os.environ, MPLBACKEND='Agg', PYTHONUTF8='1'))
         if result.returncode:
-            print(name, 'FAIL', result.stderr[-1600:], flush=True)
+            print(name, 'FAIL', result.stderr[-3200:], flush=True)
             return False
         if source.read_bytes() != book.read_bytes():
             raise RuntimeError(f'Workbook changed: {book.name}')
@@ -71,10 +73,26 @@ def check(name):
         if not files or any(not p.stat().st_size for p in files):
             print(name, 'FAIL: missing or empty exports', flush=True)
             return False
-        old = [(p, HERE / p.relative_to(analysis)) for p in files if p.suffix == '.png']
-        same = [p for p, ref in old if ref.exists() and hashlib.sha256(p.read_bytes()).digest() == hashlib.sha256(ref.read_bytes()).digest()]
-        print(name, 'OK', len(files), 'exports;', len(same), '/', len(old), 'PNG byte matches;',
-              'changed or new:', ', '.join(p.name for p, _ in old if p not in same), flush=True)
+        reference_root = HERE.parent if name.startswith('Figure') else HERE
+        old = [(p, reference_root / p.relative_to(analysis)) for p in files if p.suffix == '.png']
+        if name.startswith('Ext'):
+            number = int(name[3:])
+            missing = {f'ED{number}{panel}.png' for panel in PANELS[number]} - {p.name for p, _ in old}
+            if missing:
+                print(name, 'FAIL: missing panels', sorted(missing), flush=True)
+                return False
+        from PIL import Image
+        for p, _ in old:
+            with Image.open(p) as image:
+                lo, hi = image.convert('L').getextrema()
+                if lo == hi:
+                    print(name, 'FAIL: blank PNG', p.name, flush=True)
+                    return False
+        refs = [(p, ref) for p, ref in old if ref.is_file()]
+        changed = [p.name for p, ref in refs if hashlib.sha256(p.read_bytes()).digest() != hashlib.sha256(ref.read_bytes()).digest()]
+        print(name, 'OK', len(files), 'exports;', len(refs) - len(changed), '/', len(refs),
+              'reference PNG byte matches;', len(old) - len(refs), 'without reference;',
+              'changed:', ', '.join(changed), flush=True)
         return True
 
 
